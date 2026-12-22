@@ -1,0 +1,85 @@
+check.cjs
+OK · setup check, links, URL boundaries and no external actions
+OK · published with link → live
+OK · admin approval → pending
+OK · inline pending notice under the photo → pending
+OK · old pending notice only → inspect
+OK · new notice alongside an older one → pending
+OK · isolated phrase in the feed → inspect
+OK · short pending alert → pending
+OK · pending permalink → pending
+OK · count from 2 to 3 → pending
+OK · old two pending only → inspect
+OK · connection lost after click → inspect
+OK · no upload → skip
+OK · wrong account → skip
+OK · author changed → skip
+OK · wrong group → skip
+OK · existing draft → skip
+OK · new group rule → skip
+OK · pinned restriction → skip
+OK · Arabic self-promotion ban → skip
+OK · Hebrew link restriction → skip
+OK · frequency rule → skip
+OK · generic admin heading → live
+OK · rate limit → skip
+OK · same pending caption → skip
+OK · modified text → skip
+OK · cancel before submit → skip
+OK · group review, partial list, repeated byline, delayed posts, restriction and unknown access
+OK · five silent completions in one run, no repeat clicks or forced tab activation
+OK · no Manage posts link → 5 clicks, first outcome inspect
+OK · confirmed by pending card → 5 clicks, first outcome pending
+OK · caption fragment is insufficient → 5 clicks, first outcome inspect
+OK · warning while reading Manage posts → 1 clicks, first outcome inspect
+OK · work tab reused by user → 1 clicks, first outcome inspect
+OK · composer still visible → 1 clicks, first outcome inspect
+OK · another dialog is open → 1 clicks, first outcome inspect
+OK · Page changed after click → 1 clicks, first outcome inspect
+OK · explicit error notice → 1 clicks, first outcome inspect
+OK · transient restriction → 1 clicks, first outcome inspect
+OK · brief English receipt → 5 clicks, first outcome live
+OK · brief Hebrew receipt → 5 clicks, first outcome pending
+OK · brief Arabic receipt → 5 clicks, first outcome pending
+OK · lost response → 1 clicks, first outcome inspect
+OK · optional review, manual pause and interval still stop the queue
+OK · 46 simulated destinations, bilingual routing, one tab, setup, pause and continuation
+OK · policy skip, platform warnings, crash recovery, pilot carryover and duplicate blocking
+PASS
+
+countries.cjs
+OK · 11 versions, 41 exact caption/image destinations, country filters, pause, reload and resume
+OK · duplicate, missing, unknown, wrong-language and deleted exclusions, preselection and cancellation
+OK · automatic feed check, read-only Recheck, ambiguous cards, unrelated groups, wrong authors and opaque links
+OK · bulk Recheck, stop and finish four reviews, one background tab per check, no new clicks
+OK · optional link and note, manual share URLs, direct link checks, sync, CSV and v2.2 duplicate protection
+
+desk.cjs
+OK · dashboard selection, Check setup, photo validation, pause, reload and resume
+OK · interrupted click, group removal, continuation and end-run cleanup
+OK · verified result, cross-group URL rejection and pending protection
+OK · v2.0 saved queue, changed interval, toggle, no automatic restart or tab switches away from other work
+PASS
+
+queue-view.cjs
+OK · v2.1 queue, groupReview, six later groups, filters, review and reload
+OK · v2.1 queue, pendingList, six later groups, filters, review and reload
+OK · manual Skip then Continue and no repeat AR02 click
+PASS
+
+recovery.cjs
+OK · 7/24, reload drafts, skip AR24 and continue at AR25, no setup submissions
+OK · 7/24, reload drafts, continue from AR24, no setup submissions
+OK · restore setup-only CSV and reject changed groups, malformed rows and publishing logs
+OK · edit individual groups inside import, mixed Hebrew/Arabic, no Arabic fallback and exact resume
+OK · reset confirmation, End check preserves the drafts, reset clears only the working state
+OK · reset a real paused queue, keep directory changes, history and duplicate protection
+OK · alternate composer layout verified, missing control and wrong Page remain blocked
+
+sync.cjs
+OK · cancel, bulk delete, counts, reload, restore, posting history and group rules
+OK · JSON export, merge both ways, stale edits, untrusted files and legacy launch post
+OK · cancelled import, storage failure rollback and conflicting result protection
+OK · two linked profiles, polling, folder permissions, log edits, duplicate protection and local-only drafts
+OK · remote deletion before Continue and during a run, no revived queue tasks
+PASS

@@ -1,0 +1,30 @@
+# Local environments
+.env
+.env.*
+!.env.example
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+
+# Local campaigns, browser data and exports
+/campaigns/
+/campaign-original/
+/Workmant-Arabic-Posts/
+/Workmant-Hebrew-Posts/
+/profiles/
+/exports/
+/backups/
+/sync/
+Workmant-*.csv
+Workmant-posting-log*.md
+Workmant-sync*.json
+Workmant-Publisher-*.json
+*.zip
+
+# Private configured builds
+/.local-build/

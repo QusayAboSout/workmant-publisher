@@ -1,0 +1,705 @@
+{
+  "version": "3.1.0",
+  "node": "v24.24.0",
+  "total": 65,
+  "counts": {
+    "GUARD HELD": 39,
+    "REPRODUCED": 16,
+    "LIMITATION": 10
+  },
+  "results": [
+    {
+      "id": "N1",
+      "scenario": "Unrelated publication alert with open draft",
+      "observed": [
+        2,
+        "AR24 live",
+        "AR25 live"
+      ],
+      "kind": "REPRODUCED"
+    },
+    {
+      "id": "N2",
+      "scenario": "Negative approval count with open draft",
+      "observed": [
+        2,
+        "AR24 pending",
+        "AR25 pending"
+      ],
+      "kind": "REPRODUCED"
+    },
+    {
+      "id": "N3",
+      "scenario": "Open draft without alert",
+      "observed": [
+        1,
+        "AR24 inspect"
+      ],
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "N4",
+      "scenario": "Explicit account restriction",
+      "observed": [
+        1,
+        "AR24 inspect"
+      ],
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "N5",
+      "scenario": "Explicit submission error",
+      "observed": [
+        1,
+        "AR24 inspect"
+      ],
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "N6",
+      "scenario": "No receipt with continuation disabled",
+      "observed": [
+        1,
+        "AR24 inspect"
+      ],
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "M1",
+      "scenario": "Recheck finds a different, older campaign with a shared opening",
+      "observed": [
+        "live",
+        true,
+        1
+      ],
+      "kind": "REPRODUCED"
+    },
+    {
+      "id": "M2",
+      "scenario": "Exact short caption on one visible same-Page card",
+      "observed": [
+        "inspect",
+        false,
+        1
+      ],
+      "kind": "LIMITATION"
+    },
+    {
+      "id": "M3",
+      "scenario": "Two plausible cards with distinct links",
+      "observed": [
+        "inspect",
+        false,
+        1
+      ],
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "M4",
+      "scenario": "Exact text with a different author",
+      "observed": [
+        "inspect",
+        false,
+        1
+      ],
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "M5",
+      "scenario": "Unique long card from the correct Page",
+      "observed": [
+        "live",
+        true,
+        1
+      ],
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "M6",
+      "scenario": "Different campaign appears only on automatic feed reload",
+      "observed": [
+        "live",
+        true,
+        1
+      ],
+      "kind": "REPRODUCED"
+    },
+    {
+      "id": "R1",
+      "scenario": "Normal local restore after Skip AR24 and another stop",
+      "observed": [
+        "Continue check · AR26",
+        [
+          "AR23",
+          "AR25",
+          "AR26"
+        ],
+        0
+      ],
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "R2",
+      "scenario": "Original setup CSV restores a deliberately skipped destination",
+      "observed": [
+        "Continue check · AR24",
+        [
+          "AR23",
+          "AR24",
+          "AR25",
+          "AR26"
+        ],
+        0,
+        "Separate Publish included AR24"
+      ],
+      "kind": "REPRODUCED"
+    },
+    {
+      "id": "R3",
+      "scenario": "Lost setup draft cache switches a restored two-country audience to one manual post",
+      "observed": [
+        false,
+        [
+          "Qatar",
+          "UAE"
+        ],
+        12,
+        [
+          "Qatar.png"
+        ]
+      ],
+      "kind": "LIMITATION"
+    },
+    {
+      "id": "R4",
+      "scenario": "Continue in the same tab removes unselected country drafts",
+      "observed": [
+        [
+          "Qatar|Arabic",
+          "UAE|Arabic"
+        ],
+        [
+          "Qatar|Arabic"
+        ],
+        [
+          "04-Qatar.png",
+          "04-Qatar.png"
+        ]
+      ],
+      "kind": "REPRODUCED"
+    },
+    {
+      "id": "R5",
+      "scenario": "Edit matches retains manual Hebrew text and image",
+      "observed": [
+        true,
+        "Hebrew.png",
+        5
+      ],
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "R6",
+      "scenario": "Replace Arabic folder drops the manual Hebrew draft and its selection",
+      "observed": [
+        "",
+        false,
+        0,
+        5
+      ],
+      "kind": "REPRODUCED"
+    },
+    {
+      "id": "S1",
+      "scenario": "Sequential devices with a fully transferred log",
+      "observed": [
+        1,
+        0,
+        true
+      ],
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "S2",
+      "scenario": "Two synchronized devices start the same campaign concurrently",
+      "observed": [
+        1,
+        1
+      ],
+      "kind": "LIMITATION"
+    },
+    {
+      "id": "S3",
+      "scenario": "Zero-byte peer JSON at the receiving profile",
+      "observed": [
+        1,
+        1,
+        false
+      ],
+      "kind": "REPRODUCED"
+    },
+    {
+      "id": "S4",
+      "scenario": "Malformed nonempty peer JSON at the receiving profile",
+      "observed": [
+        1,
+        0,
+        true
+      ],
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "S5",
+      "scenario": "Folder access lost between groups, then restored",
+      "observed": [
+        1,
+        2,
+        [
+          "AR13 live",
+          "AR14 live"
+        ]
+      ],
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "D1",
+      "scenario": "Response lost after first simulated click, reload and continue",
+      "observed": [
+        1,
+        2,
+        [
+          "AR24 inspect",
+          "AR25 live"
+        ]
+      ],
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "D2",
+      "scenario": "Pause while the photo and text are prepared",
+      "observed": [
+        0,
+        1,
+        false
+      ],
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "D3",
+      "scenario": "Pause after the click and before the result reaches the queue",
+      "observed": [
+        1,
+        [
+          "AR24 live"
+        ],
+        false
+      ],
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "D4",
+      "scenario": "Missing publishing payload on reload, then Continue and Reset",
+      "observed": [
+        true,
+        1,
+        null,
+        [
+          "AR24 live",
+          "AR25 skip"
+        ]
+      ],
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "D5",
+      "scenario": "Log cannot grow. Reset, Skip, End and Continue all leave the run locked",
+      "observed": [
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        1,
+        2
+      ],
+      "kind": "REPRODUCED"
+    },
+    {
+      "id": "D6",
+      "scenario": "Pre-submit log write fails",
+      "observed": [
+        0,
+        0,
+        false
+      ],
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "D7",
+      "scenario": "Final log write fails after Post, storage recovers, reopen and continue",
+      "observed": [
+        [
+          "AR24 inspect"
+        ],
+        2,
+        [
+          "AR24 inspect",
+          "AR25 live"
+        ]
+      ],
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "D8",
+      "scenario": "Malformed setup progress makes the dashboard stale",
+      "observed": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "kind": "REPRODUCED"
+    },
+    {
+      "id": "G1",
+      "scenario": "One existing identical feed card, byline in strong",
+      "observed": {
+        "clicks": 0
+      },
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "G2",
+      "scenario": "Two existing identical feed cards, bylines in strong",
+      "observed": {
+        "clicks": 1
+      },
+      "kind": "REPRODUCED"
+    },
+    {
+      "id": "G3",
+      "scenario": "Matching pending item with visible Manage posts",
+      "observed": {
+        "clicks": 0
+      },
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "G4",
+      "scenario": "Same pending fixture with no visible Manage posts link",
+      "observed": {
+        "clicks": 1
+      },
+      "kind": "LIMITATION"
+    },
+    {
+      "id": "G5",
+      "scenario": "Visible standard promotion ban",
+      "observed": {
+        "clicks": 0
+      },
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "G6",
+      "scenario": "English promotion restriction phrased differently",
+      "observed": {
+        "clicks": 1
+      },
+      "kind": "LIMITATION"
+    },
+    {
+      "id": "G7",
+      "scenario": "Arabic rule prohibits advertising",
+      "observed": {
+        "clicks": 1
+      },
+      "kind": "LIMITATION"
+    },
+    {
+      "id": "G8",
+      "scenario": "Hebrew rule prohibits commercial advertising",
+      "observed": {
+        "clicks": 1
+      },
+      "kind": "LIMITATION"
+    },
+    {
+      "id": "G9",
+      "scenario": "Unverified Page by the composer",
+      "observed": {
+        "clicks": 0
+      },
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "G10",
+      "scenario": "Page changes inside composer",
+      "observed": {
+        "clicks": 0
+      },
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "G11",
+      "scenario": "Facebook changes pasted text",
+      "observed": {
+        "clicks": 0
+      },
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "G12",
+      "scenario": "Photo preview never appears",
+      "observed": {
+        "clicks": 0
+      },
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "N7",
+      "scenario": "Default continuation after alert “Your post could not be published.”",
+      "observed": [
+        2,
+        "AR24 inspect",
+        "AR25 inspect"
+      ],
+      "kind": "REPRODUCED"
+    },
+    {
+      "id": "N8",
+      "scenario": "Default continuation after alert “Your account has been suspended.”",
+      "observed": [
+        2,
+        "AR24 inspect",
+        "AR25 inspect"
+      ],
+      "kind": "REPRODUCED"
+    },
+    {
+      "id": "N9",
+      "scenario": "Continuation disabled for the unrecognized failure alert",
+      "observed": [
+        1,
+        "AR24 inspect"
+      ],
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "A1",
+      "scenario": "Mock audience label “Post to 2 groups”",
+      "observed": {
+        "clicks": 0
+      },
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "A2",
+      "scenario": "Mock audience label “Post to this group and 1 other group”",
+      "observed": {
+        "clicks": 1
+      },
+      "kind": "REPRODUCED"
+    },
+    {
+      "id": "A3",
+      "scenario": "Mock audience label “Post to 2 other groups”",
+      "observed": {
+        "clicks": 1
+      },
+      "kind": "REPRODUCED"
+    },
+    {
+      "id": "A4",
+      "scenario": "UAE text and image placed inside 04-Qatar",
+      "observed": [
+        [
+          "AR22 live"
+        ],
+        [
+          "Workmant-UAE.png"
+        ],
+        true
+      ],
+      "kind": "LIMITATION"
+    },
+    {
+      "id": "A5",
+      "scenario": "A single Hebrew letter in an Arabic caption satisfies the Hebrew script test",
+      "observed": [
+        1,
+        [
+          "HE01 live"
+        ]
+      ],
+      "kind": "LIMITATION"
+    },
+    {
+      "id": "A6",
+      "scenario": "Distinct Israel drafts, AR42 blocked",
+      "observed": [
+        [
+          "AR41",
+          "HE01",
+          "HE02",
+          "HE03",
+          "HE04",
+          "HE05"
+        ],
+        [
+          "11-Israel-Arabic.png",
+          "13-Israel-Hebrew.png",
+          "13-Israel-Hebrew.png",
+          "13-Israel-Hebrew.png",
+          "13-Israel-Hebrew.png",
+          "13-Israel-Hebrew.png"
+        ]
+      ],
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "A7",
+      "scenario": "Unique directory, exact content-script coverage and exclusions",
+      "observed": [
+        47,
+        47,
+        5,
+        [
+          "AR42"
+        ],
+        92
+      ],
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "A8",
+      "scenario": "Hebrew filter preserves earlier Arabic selections and blocks missing Hebrew content",
+      "observed": [
+        12,
+        12,
+        17,
+        true
+      ],
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "U1",
+      "scenario": "Direct Facebook link for a different group",
+      "observed": [
+        true,
+        "inspect",
+        true
+      ],
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "U2",
+      "scenario": "Shared post URL with an empty note saved as a manual reference",
+      "observed": [
+        false,
+        "live",
+        true,
+        false,
+        "https://www.facebook.com/share/p/ABC12345/",
+        1
+      ],
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "U3",
+      "scenario": "False Live outcome cannot be changed back to Not submitted",
+      "observed": [
+        "live",
+        "Already submitted. Repeat submission stays blocked."
+      ],
+      "kind": "LIMITATION"
+    },
+    {
+      "id": "U4",
+      "scenario": "No receipt when a message fails before delivery. Continue only touches AR25",
+      "observed": [
+        1,
+        [
+          "AR24 inspect",
+          "AR25 live"
+        ]
+      ],
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "B1",
+      "scenario": "46 destinations, no preset pause",
+      "observed": {
+        "clicks": 46,
+        "reopens": 0,
+        "correctPairs": 46
+      },
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "B2",
+      "scenario": "46 destinations, pause every 1 and reopen",
+      "observed": {
+        "clicks": 46,
+        "reopens": 45,
+        "correctPairs": 46
+      },
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "B3",
+      "scenario": "46 destinations, pause every 3 and reopen",
+      "observed": {
+        "clicks": 46,
+        "reopens": 15,
+        "correctPairs": 46
+      },
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "B4",
+      "scenario": "46 destinations, pause every 5 and reopen",
+      "observed": {
+        "clicks": 46,
+        "reopens": 9,
+        "correctPairs": 46
+      },
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "B5",
+      "scenario": "46 destinations, pause every 10 and reopen",
+      "observed": {
+        "clicks": 46,
+        "reopens": 4,
+        "correctPairs": 46
+      },
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "B6",
+      "scenario": "Two tabs with shared storage and an exclusive same-profile lock",
+      "observed": [
+        1,
+        1
+      ],
+      "kind": "GUARD HELD"
+    },
+    {
+      "id": "B7",
+      "scenario": "Delayed folder permission. Reset and late caption edit ignored, original post continues",
+      "observed": [
+        {
+          "busy": true,
+          "pauseHidden": true,
+          "resetOffered": true,
+          "fieldEditable": true
+        },
+        1,
+        true
+      ],
+      "kind": "REPRODUCED"
+    }
+  ]
+}

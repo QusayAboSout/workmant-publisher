@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+*.woff binary
+Workmant-AR01/fonts/OFL.txt -text

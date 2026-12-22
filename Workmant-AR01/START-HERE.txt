@@ -1,0 +1,386 @@
+Workmant · Group publisher 3.1.0
+================================
+
+Use the green W in Chrome or Vivaldi. No chat, GPT credits, API key,
+server or scheduled task is involved. Only Publish once and Continue
+can start posting. Opening the extension never submits a post.
+
+Page    Workment - إدارة الأعمال
+This is the offline example. See the repository README for local setup.
+
+Update each device
+------------------
+
+If v3.0.0 still shows a stopped setup check, click Results CSV
+BEFORE reloading. Keep the original file. That version kept progress
+in the open tab only. See “Recover a stopped setup check” below.
+
+1. In the old publisher, click Pause if a run is in progress. Wait for
+   the current result. Use Sync devices → Export sync file. Keep that
+   private JSON backup. Download CSV gives you a separate readable log.
+   Close the publisher and Facebook work tab. Keep Workmant installed.
+   A paused queue can be resumed. End run would cancel the remaining list.
+2. Extract the ZIP somewhere temporary. Inside is Workmant-AR01.
+   Copy the CONTENTS of that folder into your existing Workmant-AR01
+   folder. Replace the old files. Keep the original folder path and
+   browser profile. Avoid creating Workmant-AR01/Workmant-AR01.
+   The original folder should now have manifest.json, groups.js,
+   queue.js and the other extension files side by side.
+3. Open chrome://extensions or vivaldi://extensions in the address bar.
+   Turn on Developer mode if needed. Click the circular Reload icon on
+   Workmant. The extension permissions are unchanged from v3.0.0.
+4. Click the green W and check that v3.1.0 appears in the footer. Verify the posting
+   log before publishing. If your history is missing, check the browser
+   profile and original extension folder before starting another run.
+   This source checkout has a placeholder launch record for the offline tests.
+
+On a new computer, extract the folder to a permanent path. On the
+Extensions page, enable Developer mode and choose Load unpacked. Select
+the folder containing manifest.json. Pin the W. A fresh install in a
+different profile or folder can have a different history. Use the JSON
+sync file to transfer posting history. A posting log CSV is a report.
+
+Find your way around
+--------------------
+
+• The top bar opens New post, Queue, Posting log and Sync devices.
+  The moon or sun changes the theme for this browser profile. The
+  interface follows the operating system’s reduced motion setting.
+• New post holds your groups, caption and photo. Open Run settings below
+  the post to change pauses. Check setup tests the selected groups.
+• Queue shows the latest run. Each colored segment represents a group.
+  Select a count to filter the list. Submitted includes both live posts
+  and posts waiting for administrator approval. Set aside shows groups
+  left unsent. Needs review shows unconfirmed clicks.
+• Posting log lets you search by code, group, market, file or caption
+  excerpt and filter by outcome. Download CSV exports the whole log.
+• If a saved queue exists, Publisher opens it paused. Current post
+  shows the saved content. Continue check resumes tests only.
+  Continue on a publishing queue can submit real posts.
+
+Recover a stopped setup check
+-----------------------------
+
+Setup checks access to Facebook. It can open the empty composer.
+It never transfers your photo or caption to Facebook and never clicks
+Post. In v3.1, a paused check saves its position and drafts locally.
+Reopen Publisher in the same profile to return to that point.
+
+• Open group lets you inspect the group and confirm that Facebook
+  shows the Workment Page beside the composer.
+• Continue check retries the first unfinished group. For example,
+  if AR17–AR23 passed, it retries AR24 and preserves those seven.
+• Skip AR24 & continue removes AR24 from this post and starts at AR25.
+  Other runs and your group directory are unaffected.
+• End check stops testing and keeps the draft for editing. Review the
+  selection because it can still include untested groups.
+• Reset post clears the draft, queue display and selection after
+  confirmation. During a running check or publishing run, use Pause
+  first and wait for it to stop. Reset cancels remaining queued work
+  and preserves the posting log, sent posts and duplicate protection.
+  It cannot recall a submission or clear a draft left on Facebook.
+
+Recover a v3.0.0 check using the saved Results CSV
+
+1. On New post, import your original folder again or prepare the manual
+   drafts. Keep all the groups you want to check selected.
+2. Open Run settings → Restore setup CSV. Choose Workmant-check-….csv
+   from the earlier setup. Use the original file without editing it.
+3. Confirm the group count. This restores only matching groups from
+   your selection. With no selection it uses all eligible rows. Passed
+   checks before the first interruption are kept. The check stays paused.
+4. Click Continue check or Skip and continue. Publish once remains a
+   separate action. The CSV contains no draft photos or full captions.
+   A publishing log cannot start a run. If you have no setup CSV or
+   no groups passed, click Check setup to start a fresh test.
+
+Import your country folders
+---------------------------
+
+1. Extract Workmant-Arabic-Posts.zip if needed. Keep one UTF-8 .txt
+   caption and one .png, .jpg, .jpeg or .webp image inside each country
+   folder. Each photo must be at most 12 MB. Posts.html is ignored.
+2. In New post, click Choose folder inside Import country folders or
+   drop the entire Workmant-Arabic-Posts folder on the purple area.
+   The browser asks for access to read the selected files. The importer
+   reads them locally. This folder stays separate from Sync devices.
+3. In Review country matches click Edit groups beside a country.
+   Check or uncheck individual group names. The country checkbox
+   selects or clears the whole country. The Group link opens Facebook.
+   Selections affect this post only. Cancel discards your changes.
+   With no prior selections, all matching groups start checked.
+   Select all matched adds every eligible match with an imported folder.
+4. Click Use (for example, Use 7 groups) to load the drafts.
+   Nothing is posted yet. Use Edit matches to reopen this dialog.
+   Use Country posts to review the text and photo for each destination.
+   Group filters keep previous selections. Check View selection for
+   the full list of selected groups, captions and artwork filenames.
+5. Check the total next to Publish once. Clicking that button starts
+   real submissions. Each group gets its own matching country version.
+   The publisher saves pending queue files locally until the run ends.
+   An unsent draft disappears if you close the tab before starting.
+   Manual mode returns to the separate Arabic and Hebrew editors.
+
+Country directory before any local deletions
+
+    01-Saudi-Arabia    AR01–AR09       07-Palestine       AR35–AR36
+    02-UAE             AR10–AR16       08-Morocco         AR37–AR38
+    03-Jordan          AR17–AR21       09-Bahrain         AR39
+    04-Qatar           AR22–AR26       10-Algeria         AR40
+    05-Kuwait          AR27–AR30       11-Israel-Arabic   AR41
+    06-Oman            AR31–AR34       12-Regional-MSA    Excluded
+
+The name determines the country. Number prefixes are optional.
+AR42 prohibits promotion. Regional copy is never a fallback.
+Use a folder named Israel-Hebrew for HE01–HE05. Even without it,
+the dialog shows Israel · Hebrew. Expand Edit groups there and pick
+Hebrew groups if needed. Supply the Hebrew caption and a separate
+photo in the editor. The Hebrew filter clears search and market
+filters so all active Hebrew groups are visible. Deleted groups stay
+under Deleted until restored. Arabic copy is never a fallback for Hebrew.
+
+An ambiguous Israel folder, multiple folders for one market, missing
+files, unsupported captions or unreadable photos appear under exclusions. Empty folders can be
+invisible to the browser. Check the previews because the publisher
+cannot verify the language or country pictured inside a photo.
+
+Review a post that is already visible
+-------------------------------------
+
+Open Queue → Needs review or Posting log. Recheck looks for your Page,
+a matching caption excerpt and a post link in this group. It may open
+a background Facebook tab. It never opens the composer or resubmits.
+If several entries in the same queue need review, use Recheck posts
+at the top of Queue. Stop checking ends this after the current group.
+Facebook can hide older posts or collapse their text. If the check is
+inconclusive, use Manage posts. Look under pending and published posts
+as the Workment Page.
+
+If you see the post in the group, choose Update result → Live → Save
+result. If an admin must approve it, choose Awaiting admin approval.
+The link and note are both optional. A Facebook /share/p/ link works
+as a manual reference. Verify the group yourself since the link hides
+its destination. Direct group post links must match the group. To fix
+a link error, clear the link field and save the verified status.
+Saving changes the publisher log only. If you are unsure, keep Needs
+review so the duplicate check stays active.
+
+When Facebook says "Your review is still pending"
+-------------------------------------------------
+
+The group is still reviewing your Page as a participant. Keep the
+review in place. Wait for the group to approve participation before
+trying that group again. This notice does not confirm a new post.
+
+If a previous version paused at "Could not check all earlier pending
+posts", use Skip to leave just that group out, then Continue to process
+the others. Alternatively, Continue rechecks the group first and can
+submit there if all checks pass. When Publisher detects a participant
+review or an incomplete pending list, it sets that group aside without
+posting and moves to the next eligible group. There is no automatic
+retry later. Review Set aside before selecting these groups again.
+
+Account restrictions, loss of access, a missing Facebook page or an
+uncertain submission can still pause the run. Check Facebook first.
+
+Delete or restore groups
+------------------------
+
+• Click the trash icon beside a group and confirm. To remove several groups,
+  select them and use View selection → Delete selected groups.
+  Filter changes keep earlier selections, so review the entire list.
+• Click Deleted beside Clear all, then Restore next to a group to
+  put it back. Restore leaves it unselected. Group rules still apply.
+• Deleting removes a group from the Publisher directory and skips
+  its remaining task in a saved queue. Restoring it lets you select
+  it for a future post. To skip just the next task, use Skip instead.
+• Facebook membership, existing posts, log entries and duplicate
+  checks stay intact. No Facebook action is needed to edit the list.
+
+Sync devices
+------------
+
+Use the same version on both devices. Sync is optional. It merges
+deletions, restores, pause settings and posting history, including
+verified results, links, notes, file names, duplicate fingerprints and
+short caption excerpts. Keep the files private. The JSON is plain text.
+Photos, unsent drafts, current selections and saved queues stay local.
+An existing queue keeps its own pause settings. Sync never starts a run.
+
+Automatic sync using a folder
+
+1. Create a private folder just for Workmant inside a location your
+   existing sync app keeps up to date on Windows and Fedora. For
+   example, use a folder shared between the devices by Syncthing or
+   Nextcloud. Keep the files available locally on both computers.
+2. On the first device open W → Sync devices → Choose folder.
+   Select that directory and allow read and write access. Wait for
+   the sync app to finish transferring the new JSON file.
+3. On the other device choose its local copy of the same directory.
+   Wait for the files to transfer, then click Sync now on each device.
+   Check for "1 other device file found" and review the posting log.
+   The publisher keeps a separate JSON file for each browser profile.
+4. Edits sync while Publisher is open. It checks the folder at startup,
+   after changes, about every 30 seconds while idle and between groups.
+   If sync changes your audience before a run, review it and start again.
+   A group already being processed may finish before a deletion arrives.
+
+Before switching computers, let your sync app finish, click Sync now on
+the destination and verify the latest result. Publish on one device at
+a time. Each browser can only see files that have reached its folder.
+Simultaneous or offline runs can submit duplicates. Keep device clocks
+accurate because the most recent edit to each setting or group wins.
+
+If access expires, choose Sync now and grant access again. If the folder
+is unavailable, linked runs pause. Disconnect keeps local data and leaves
+the sync files in place. Disconnect before choosing a different folder.
+
+Manual transfer without a shared folder
+
+1. Open Sync devices → Export sync file. Transfer that JSON file privately
+   to the other computer.
+2. On the other device choose Sync devices → Import sync file and select
+   the JSON. Review the counts and confirm the merge.
+3. For a two-way transfer, export the merged file from the second computer
+   and import it back on the first. You can also keep a JSON backup this way.
+
+Resume a paused run
+-------------------
+
+• For each Needs review entry, open Manage posts as the Workment
+  Page. Look in pending and published posts. Use Update result to
+  record what you can verify. If unsure, keep the entry as it is.
+• Check Remaining. In Run settings choose No preset pause and leave Continue
+  if confirmation is missing checked. Press Continue once. Only the
+  remaining groups are eligible. Opening W alone never starts the queue.
+• If nothing remains, review the results. Avoid starting a new run
+  to check whether an earlier post went through.
+
+Work on another website
+-----------------------
+
+The extension acts on a dedicated Facebook tab. It never moves the
+mouse or types into another site. For reliable timing, open the publisher
+in its own browser window and keep its Facebook tab selected and visible.
+Use a second window for your work. Avoid minimizing the publisher window
+or editing the Facebook draft. Browsers can delay checks in hidden tabs.
+
+First check without posting, when there is no saved queue
+---------------------------------------------------------
+
+1. In the same browser profile, use Facebook as Workment - إدارة الأعمال.
+   English Facebook menus are recommended. Leave the Facebook work tab
+   alone while this runs.
+2. Open W and select one group that you plan to use.
+3. Click Check setup. The extension checks the group name, Page ID,
+   visible rules and empty composer. It can open and close the empty
+   composer. It never sends a caption, uploads a photo or clicks Post
+   during this check. Review the results before wider use.
+
+Choose groups
+-------------
+
+The included directory comes from Workmant-Facebook-group-directory.csv.
+It contains 47 groups, of which 46 can be selected. The directory is a
+snapshot. Current access and rules can change.
+
+• Tick any combination of groups. To add a whole language or market,
+  choose its filter, then click Select visible. Filters leave earlier
+  selections in place. Clear all resets the entire selection.
+• Arabic has 41 eligible groups. AR41 is an Arabic-speaking group in
+  Israel. AR42 blocks self-promotion and is disabled.
+• Hebrew has five groups. Filtering by the Israel market shows all
+  six groups there, including AR41.
+• View selection lists the actual destinations, notes and links to
+  the group, rules and Manage posts. Check promotion permissions,
+  posting frequency, pinned instructions and earlier posts. Remove
+  any group that does not permit your content.
+
+Prepare a post manually and publish
+-----------------------------------
+
+1. For each selected language, open its tab and supply the corresponding
+   caption and artwork. Use one photo per language, PNG, JPEG or WebP
+   up to 12 MB. Click a selected photo to enlarge it. Remove lets you
+   replace it. For Hebrew, use natural Hebrew text and artwork, with
+   ₪ for example amounts. There is no automatic translation or OCR.
+2. Open Preview final caption to check the text. Publisher
+   includes the two Workmant store URLs once each. You can paste the
+   caption without the links.
+3. Under Run settings select No preset pause to run through the list.
+   For a break choose 1, 3, 5 or 10 groups. The count restarts on Continue.
+   You can adjust both settings while the queue is paused.
+4. Click Publish once to start real submissions. The selected groups
+   run in directory order, using one Facebook tab. No additional
+   confirmation appears. Keep the browser and publisher tab open,
+   your laptop awake, and Facebook signed in as the right Page.
+   Do not interact with the Facebook work tab during a run.
+
+Pause, recover and inspect results
+----------------------------------
+
+• Pause tries to stop before the next Post click. If the click was
+  already sent, the publisher waits for that result. Inspect any
+  unfinished Facebook draft before continuing.
+• Continue if confirmation is missing is on by default. The publisher
+  listens for brief notices and waits up to about 33 seconds for a
+  result. If the composer closes without a clear answer, it checks
+  the group and Page again. When Manage posts is available it also
+  looks for a matching pending post. If necessary, it reopens the
+  group feed once to look for the published post. The extra checks
+  can take several seconds. They never click Post again.
+  If still unclear, the group stays marked Needs review. The queue
+  can advance without clicking Post again for that group. Turn this
+  option off to pause for each unresolved click.
+• A detected warning, lost connection, open draft or identity or access
+  problem can still pause the queue. Respect Facebook’s instructions and
+  wait for any restriction to clear. The extension cannot predict an
+  undisclosed limit. It cannot interpret every group rule or see all
+  collapsed text. It never joins groups or switches accounts for you.
+• Closing the browser stops the run. Reopen W to inspect the saved
+  queue. Continue uses the saved text and images for remaining groups
+  only. Skip removes the next remaining group. End run removes all
+  remaining groups. Neither action deletes earlier submissions.
+• Live and Awaiting admin approval count as submitted. A detected
+  rule violation or duplicate is skipped. Not submitted shows the reason.
+  If there was a click without a reliable result, Needs review blocks
+  automatic retries. Check both pending and published posts as the Page.
+  Use Update result after verifying. Mark a click as not submitted
+  only if Facebook definitely did not receive it.
+• View post opens a direct link when Facebook exposed one. Manage posts
+  opens the group activity area. A missing permalink does not mean a
+  failed submission. You can add a verified link with Update result.
+• Results CSV covers the displayed run. Download CSV covers your local
+  posting history. Times are shown in Jerusalem time.
+• Duplicate detection uses the group, Page, normalized caption and
+  exact image bytes. The first AR01 launch opening is also protected.
+  An edited image or caption can count as a different post. Other
+  browser profiles and earlier work outside the extension may be missing.
+  Check Facebook first.
+
+Local data and verification
+----------------------------
+
+The browser stores the posting log, short caption excerpts, fingerprints
+and last run details locally. A pending setup check or publishing run
+also stores its draft text and files locally in IndexedDB. The saved photos are removed when
+the run ends. The form can still show the original images until you
+close the publisher. Clearing extension storage or removing the extension
+can erase local history. Keep private JSON sync backups.
+
+Facebook controls and group rules change. This is an independent browser
+extension. It checks visible controls and can stop if they change. It
+does not read your password or send files to a translation service.
+The supplied tests simulate browser controls and Facebook responses.
+They do not establish live access or guarantee publication.
+
+Optional developer checks with Node.js 24 from the extension folder
+
+    node tests/check.cjs
+    node tests/desk.cjs
+    node tests/sync.cjs
+    node tests/queue-view.cjs
+    node tests/countries.cjs
+    node tests/recovery.cjs
+
+Node.js is unnecessary for regular use.

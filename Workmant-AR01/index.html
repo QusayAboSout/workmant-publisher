@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Workmant · Group publisher</title>
+  <link rel="icon" href="logo32.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="groups.js"></script>
+  <script defer src="shared.js"></script>
+  <script defer src="run.js"></script>
+  <script defer src="queue.js"></script>
+  <script defer src="sync.js"></script>
+  <script defer src="devices.js"></script>
+  <script defer src="workspace.js"></script>
+  <script defer src="countries.js"></script>
+  <script defer src="recovery.js"></script>
+  <script defer src="desk.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap topInner">
+  <div class="brand"><img src="logo48.png" width="36" height="36" alt=""><strong>Workmant</strong><span>Publisher</span></div>
+  <nav aria-label="Workspace">
+    <button id="goCompose" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M16 5l3 3M9 15l1-4 8-8a2.12 2.12 0 1 1 3 3l-8 8z"/></svg><span id="composeLabel">New post</span></button>
+    <button id="goQueue"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 11h10M3 17h8M16 11l6 4-6 4z"/></svg><span>Queue</span><small id="navCount" hidden></small></button>
+    <button id="goLog"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v5h5M3 10a9 9 0 1 1 1 7M12 7v5l3 2"/></svg><span>Posting log</span></button>
+  </nav>
+  
+  <div class="topActions"><button id="devices"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 0 1 15-6l3 3M21 3v5h-5M21 13a9 9 0 0 1-15 6l-3-3M3 21v-5h5"/></svg><span id="deviceLabel">Sync devices</span><i id="linked" hidden></i></button>
+    
+  <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14A9 9 0 0 1 10 4a8.5 8.5 0 1 0 10 10Z"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg></button>
+  <div class="identity" title="Workment - إدارة الأعمال"><span class="network">f</span>
+    <span>Workment<b lang="ar" dir="rtl">إدارة الأعمال</b></span>
+  </div></div>
+</div></header>
+<main class="wrap">
+<header class="pageHead">
+    <div><div class="line headline"><h1 id="heading">New post</h1><span class="chip" id="phase" hidden></span></div>
+    <p id="subheading"></p></div>
+    <div class="tools">
+      <button id="resetPost" class="outline danger" type="button" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6"/><path d="M3.3 10a9 9 0 1 1 2 8"/></svg>Reset post</button>
+      <button id="check" class="outline" disabled><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Check setup</button>
+      <button id="returnQueue" class="primary" hidden>View queue <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      <button id="exportRun" class="outline" hidden><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 16v4h16v-4"/></svg>Results CSV</button>
+      <button id="export" class="outline" hidden disabled><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 16v4h16v-4"/></svg>Download CSV</button>
+    </div>
+  </header>
+  <div id="syncWarning" class="notice warn" role="alert" hidden></div>
+  <div class="notice" id="status" role="status" aria-live="polite" hidden><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5M12 16h.01"/></svg><div><b id="state"></b><p id="note"></p></div></div>
+  <div id="queuePage" hidden>
+    <section class="box empty" id="emptyQueue" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 11h10M3 17h8M16 11l6 4-6 4z"/></svg><h2>Your queue is empty</h2>
+      <p>Choose your groups and prepare a post to start a run.</p><button id="startPost" class="primary">New post <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+    </section>
+    <section id="run" hidden>
+      <div class="box progressBox">
+        <div class="line progressHeading">
+          <div class="progressInfo">
+            <div class="dial"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26"/><circle id="meter" cx="30" cy="30" r="26" pathLength="100" stroke-dasharray="0 100"/></svg><b id="percent"></b></div>
+            <div><h2 id="total">Run progress</h2><p id="runName"></p></div></div>
+          <div class="tools">
+            <button id="end" class="danger textButton" hidden>End run</button>
+            <button id="ignore" class="outline" hidden>Skip next</button>
+            <button id="pause" class="outline" hidden>Pause</button>
+            <button id="recheckAll" class="outline" title="Look for unconfirmed posts without posting again" hidden>Recheck posts</button>
+            <button id="stopChecking" class="outline" hidden>Stop checking</button>
+            <button id="resume" class="primary" hidden>Continue</button>
+            <button id="backToPost" class="primary" hidden>Back to post <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <progress id="bar" class="sr" aria-label="Groups processed" value="0" max="1"></progress>
+        <div class="segments" id="segments" aria-hidden="true"></div>
+        <span id="summary"></span>
+        <div id="setupHelp" class="recovery" hidden>
+          <div><b id="setupTitle"></b><p id="setupExplain"></p></div>
+          <div id="setupGroup"></div>
+        </div>
+        <details id="savedSettings" class="settings"><summary><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h5M12 7h9M3 17h10M17 17h4M8 5h4v4H8zM13 15h4v4h-4z"/></svg>Run settings <span id="savedSettingNote"></span></summary><div id="savedOptions"></div></details>
+      </div>
+      <section class="box queueList">
+        <div class="queueTabs" role="group" aria-label="Filter queue">
+          <button id="byAll" aria-pressed="true">All groups</button>
+          <button id="byWait">Remaining</button>
+          <button id="bySent">Submitted</button>
+          <button id="byReview">Needs review</button>
+          <button id="bySkip">Set aside</button>
+        </div>
+        <div class="queueRows">
+          <div id="finishedDetail"><div id="finished"></div></div>
+          <div id="remainingDetail"><div id="remaining"></div></div>
+          <p class="emptyRow" id="queueEmptyFilter" hidden>No groups match this filter.</p>
+        </div>
+      </section>
+    </section>
+  </div>
+<div id="composePage">
+  <div id="importStrip">
+   <svg class="folderArt" viewBox="0 0 160 112" aria-hidden="true" role="presentation">
+  <defs>
+    <linearGradient id="folderFace" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#b3a7ff"/><stop offset=".33" stop-color="#9584ff"/><stop offset="1" stop-color="#6343eb"/></linearGradient>
+    <linearGradient id="paperFace" x2=".2" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#d4cdff"/></linearGradient>
+    <linearGradient id="thumb" x2="1" y2=".7"><stop stop-color="#ffc9a9"/><stop offset="1" stop-color="#ff9877"/></linearGradient>
+  </defs>
+  <ellipse cx="81" cy="96" rx="50" ry="6" fill="#7961d5" opacity=".14"/>
+  <g class="float" transform="rotate(-5 78 58)">
+    <path fill="#4933bd" d="M30 36Q30 29 37 29H62L70 38H119Q126 38 126 45V87Q126 94 119 94H39Q32 94 32 87Z"/>
+    <g transform="rotate(-9 66 54)"><rect x="44" y="17" width="57" height="68" rx="6" fill="url(#paperFace)" stroke="#dbd4ff"/>
+    <path d="M53 27h31m-31 7h18m-18 7h24" stroke="#a697f7" stroke-linecap="round" stroke-width="3"/></g>
+    <g transform="rotate(15 101 42)"><rect x="78" y="20" width="46" height="45" rx="6" fill="#fff"/><rect x="82" y="24" width="38" height="32" rx="3" fill="url(#thumb)"/><circle cx="110" cy="32" r="4" fill="#fff1be"/><path d="M82 48l10-11 11 10 7-6 10 9v6H82Z" fill="#ed644a"/></g>
+    <path d="M31 53Q31 47 39 47H69L76 43H127Q135 43 133 51L125 88Q124 94 117 94H40Q34 94 34 88Z" fill="url(#folderFace)" stroke="#bcb2ff" stroke-width="1.4"/>
+    <path fill="none" d="M83 78V59m-8 8 8-8 8 8" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path class="spark" d="M136 7Q137 17 146 18Q137 19 136 29Q134 19 126 18Q134 17 136 7Z" fill="#906eff"/>
+  <path d="M21 56Q22 63 29 64Q22 65 21 73Q20 65 13 64Q20 63 21 56Z" fill="#fa976d"/>
+  <circle cx="25" cy="24" r="2.7" fill="#a396ff"/><circle cx="139" cy="81" r="3" fill="#a89bf6"/>
+</svg>
+   <div class="importCopy"><h2 id="folderIntro">Import country folders</h2><p id="folderSubtitle"></p></div>
+   <div class="tools">
+     <button id="returnManual" class="link" hidden>Manual mode</button>
+     <button id="editMatches" class="outline" hidden>Edit matches</button>
+     <input id="countryInput" type="file" webkitdirectory multiple hidden>
+     <button id="openFolder" class="outline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM12 10v7M8.5 13.5h7"/></svg><span id="openFolderText">Choose folder</span></button>
+   </div>
+  </div>
+  <div class="columns">
+<section class="box posts">
+        <div class="line"><h2><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h10M7 12h7M7 16h5"/></svg><span id="contentTitle">Post content</span></h2><span id="versionStatus" class="muted"></span></div>
+        <div id="countryBar" hidden>
+          <div class="line"><select id="countryChoice" aria-label="Edit country post"></select><button class="link" id="matchGroups">Show groups</button></div>
+          <p class="hint" id="countryInfo"></p>
+        </div>
+        <div class="segment" role="group" aria-label="Edit post language" id="versions">
+          <button data-version="Arabic" aria-pressed="true">Arabic <span id="arBadge">0</span></button>
+          <button data-version="Hebrew" aria-pressed="false">Hebrew <span id="heBadge">0</span></button>
+        </div>
+        <div class="line"><label for="caption" id="captionLabel">Arabic caption</label><span class="muted" id="count">0 characters</span></div>
+        <textarea dir="rtl" lang="ar" id="caption" placeholder="اكتب نص المنشور هنا…"></textarea>
+        <details id="previewDetails"><summary>Preview final caption</summary><div id="preview" dir="auto"></div></details>
+        <div class="line"><label for="file" id="imageLabel">Arabic artwork</label><button class="link" id="remove" hidden>Remove</button></div>
+        <input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+        <button id="drop" type="button">
+          <span id="picker"><span class="uploadIcon"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3M7 8l5-5 5 5M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></span><b>Choose a photo or drop it here</b><small>PNG, JPEG or WebP · Up to 12 MB</small></span>
+          <img alt="Selected post artwork" id="photo" hidden>
+        </button>
+        <div id="filename" class="hint" dir="auto"></div>
+        <p id="languageHint" class="hint"></p>
+      </section>
+<section class="box groups">
+        <div class="line"><h2><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3.6"/><path d="M2 20v-1a7 5 0 0 1 14 0v1M16 4a3.5 3.5 0 0 1 0 7M18 15c2 0 4 2 4 4v1"/></svg>Groups</h2><span class="pill" id="quantity">0 selected</span></div>
+        <div id="filters" class="segment" role="group" aria-label="Filter directory by post language">
+          <button data-lang="" aria-pressed="true">All 47</button>
+          <button data-lang="Arabic" aria-pressed="false">Arabic 42</button>
+          <button data-lang="Hebrew" aria-pressed="false">Hebrew 5</button>
+        </div>
+        <div class="search"><div class="find"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="search" placeholder="Find a group or code" aria-label="Search by group or code" dir="auto"></div>
+          <select id="market" aria-label="Filter by market"><option value="">All markets</option></select></div>
+        <div class="line mini"><button class="link" id="select" disabled>Select visible</button>
+          <div class="tools"><button class="link" id="clear" disabled>Clear all</button>
+          <button class="link muted" id="showDeleted" disabled>Deleted (0)</button></div></div>
+        <div id="directory" aria-label="Facebook groups" class="directory"></div>
+        <div class="line foot"><span id="selectionCount">0 Arabic · 0 Hebrew</span><button id="showSelected" class="link">View selection</button></div>
+        <p class="hint" id="groupHint"></p>
+      </section>
+          </div>
+    <section class="box actions" id="actions">
+      <div class="line publishLine">
+        <div><h2 id="planTitle">Choose your audience</h2><p id="ready"></p></div>
+        <button id="publish" class="primary" disabled>Publish once</button>
+      </div>
+      <details class="settings"><summary><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h5M12 7h9M3 17h10M17 17h4M8 5h4v4H8zM13 15h4v4h-4z"/></svg>Run settings <span id="settingNote"></span></summary>
+        <div id="newOptions">
+        <div class="options" id="queueOptions">
+          <div class="interval">
+            <label for="interval">Pause after</label>
+            <select id="interval"><option value="0">No preset pause</option><option value="1">1 group</option><option value="3">3 groups</option><option value="5">5 groups</option><option value="10">10 groups</option></select>
+          </div>
+          <div class="unconfirmed">
+            <label><input type="checkbox" id="continueUnconfirmed" checked aria-describedby="policyHint">Continue if confirmation is missing</label>
+            <p id="policyHint">Only after the composer closes. Review “Check Facebook” entries later. No automatic retries.</p>
+          </div>
+        </div>
+        <div class="setupImport">
+          <div><b>Recover an earlier setup check</b><p>Load your drafts first, then choose the Results CSV from a stopped setup check. This only restores check progress.</p></div>
+          <button id="restoreCheck" class="outline" type="button">Restore setup CSV</button>
+          <input id="checkFile" type="file" accept=".csv,text/csv" hidden>
+        </div>
+      </div>
+      </details>
+    </section>
+  </div>
+  <section class="box history" id="logPage" hidden>
+    <div class="logTools">
+      <div class="find"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="logSearch" type="search" dir="auto" placeholder="Search groups, captions or notes" aria-label="Search posting log"></div>
+      <select id="logFilter" aria-label="Filter results"><option value="">All results</option><option value="inspect">Needs review</option><option value="pending">Awaiting approval</option><option value="live">Live</option><option value="skip">Not submitted</option></select>
+      <span id="logCount"></span>
+    </div>
+    <div id="list"></div><p class="emptyRow" id="emptyLog" hidden>No matching entries.</p>
+    <button id="more" hidden class="outline">Show more</button>
+  </section>
+<footer><span>Workmant Publisher · v3.1.0</span><span>Facebook groups only</span></footer>
+</main>
+<template id="binIcon"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M5 6l1 14h12l1-14M9 6V3h6v3M10 10v6M14 10v6"/></svg></template>
+<template id="externalIcon"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13L13 3M4 3h9v9"/></svg></template>
+<dialog id="countryDialog" aria-labelledby="matchTitle">
+  <div class="line"><h2 id="matchTitle">Review country matches</h2><button class="outline" id="cancelCountries">Cancel</button></div>
+  <p id="matchNote"></p>
+  <div class="line importSummary"><b id="folderCount"></b>
+    <div class="tools"><button class="link" id="allCountries">Select all matched</button><button class="link" id="noCountries">Clear</button></div>
+  </div>
+  <div class="matchScroll" id="matchScroll"><div id="folderIssues" hidden></div><div id="countryTable"></div></div>
+  <div class="line dialogFoot"><p>These changes apply to this post only. Nothing is published here.</p><button id="useCountries" class="primary" disabled>Use matches</button></div>
+</dialog>
+<dialog id="resolve" aria-labelledby="resolveHeading">
+  <form id="resolveForm" novalidate>
+    <h2 id="resolveHeading">Update result</h2><p id="editGroup" dir="auto"></p>
+    <label for="outcome">What did you see on Facebook?</label>
+    <select id="outcome" required><option value="">Choose a status</option><option value="live">Live</option><option value="pending">Awaiting admin approval</option><option value="skip">Verified not submitted</option></select>
+    <label for="url">Facebook link <small>Optional</small></label>
+    <input id="url" type="url" placeholder="https://www.facebook.com/share/p/…" aria-describedby="urlHelp invalid">
+    <p id="invalid" role="alert"></p>
+    <p id="urlHelp" class="hint"></p>
+    <label for="reason">Note <small>Optional</small></label>
+    <input id="reason" maxlength="350" placeholder="e.g. I saw the post in the group">
+    <div class="tools"><button type="button" class="outline" id="cancel">Cancel</button><button type="submit" class="primary">Save result</button></div>
+  </form>
+</dialog>
+<dialog id="selectedDialog">
+  <div class="line"><h2>Selected groups</h2><button class="outline" id="closeSelected">Close</button></div>
+  <p>Check each group’s promotion rules, frequency limits, pinned instructions and earlier posts before publishing.</p>
+  <div id="selectedList" class="roster"></div>
+  <div class="tools"><button id="deleteSelected" class="outline danger">Delete selected groups</button></div>
+</dialog>
+<dialog id="deletedDialog" aria-labelledby="deletedTitle">
+  <div class="line"><h2 id="deletedTitle">Deleted groups</h2><button class="outline" id="closeDeleted">Close</button></div>
+  <p>Restore a group to the directory. You can then select it for a new post.</p>
+  <div id="deletedList" class="roster"></div>
+</dialog>
+<dialog id="devicesDialog" aria-labelledby="devicesTitle">
+  <div class="line"><h2 id="devicesTitle">Sync devices</h2><button id="closeDevices" class="outline">Close</button></div>
+  <p>Merge group deletions and restores, pause preferences and the posting log, including results, links, notes, file names and short caption excerpts.</p>
+  <p>Selections, full drafts, photos and active queues stay on this device.</p>
+  <div class="syncBlock">
+    <h3>Shared folder</h3>
+    <p>Choose the same private folder on both devices. Your file sync app must already keep a local copy on each. Publisher checks it about every 30 seconds while idle and between groups.</p>
+    <p><strong>Publish on one device at a time.</strong> Before switching, let your files sync and check the latest log entry on the other device.</p>
+    <div class="tools">
+      <button id="connectFolder" class="primary">Choose folder</button>
+      <button id="syncNow" class="primary" hidden>Sync now</button>
+      <button id="disconnectFolder" class="outline" hidden>Disconnect</button>
+    </div>
+    <p class="hint" id="folderLabel"></p>
+  </div>
+  <div class="syncBlock">
+    <h3>Transfer a file</h3>
+    <p>Export on one device, then import the JSON file on the other. To sync both ways, send the merged file back. Keep these plain-text files private.</p>
+    <div class="tools">
+      <button id="exportSync" class="outline">Export sync file</button>
+      <button id="importSync" class="outline">Import sync file</button>
+      <input type="file" id="syncFile" accept=".json,application/json" hidden>
+    </div>
+  </div>
+  <p id="syncMessage" role="status" aria-live="polite"></p>
+</dialog>
+<dialog id="art"><button class="outline" id="closeArt">Close</button><img id="large" alt="Enlarged post artwork"></dialog>
+</body>
+</html>
+

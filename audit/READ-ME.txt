@@ -1,0 +1,28 @@
+Workmant Publisher v3.1.0  |  Offline audit
+
+Run from the audit directory with Node.js 24. Use the trusted project
+files from this checkout. No browser login or Facebook access is needed.
+
+    node Workmant-Publisher-v3.1.0-Audit.cjs ../Workmant-AR01
+
+The harness creates simulated profiles, storage and tabs. It checks
+65 expected outcomes in the release. A normal exit reproduces known
+behavior, including failures. Compare with baseline.json.
+
+    39 expected safeguards held
+    16 cases reproduced known problems
+    10 cases confirmed operational limitations
+
+With --gate, a matching baseline with reproduced failures exits with
+code 2. Exit 1 means the results differ or the test setup failed.
+For a repaired build, update the version and expected behavior using
+the acceptance criteria in the review under docs/.
+
+Open Offline-DOM.html locally for ten browser checks. It uses synthetic
+Page and group identifiers. A 10/10 match includes the known failures.
+To regenerate the page in a UTF-8 shell, run
+
+    node Workmant-Publisher-v3.1.0-Audit.cjs ../Workmant-AR01 --dom > Offline-DOM.html
+
+The evidence directory records the bundled test output and the local
+browser exercise. The original campaign files and history are excluded.
